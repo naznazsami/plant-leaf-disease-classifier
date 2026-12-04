@@ -21,6 +21,9 @@ models/baseline_last.pt
 models/baseline_smoke*.pt
 models/smoke/
 
+# Built static site: re-created by build_static_site.py (published to the Hugging Face Space)
+docs/
+
 # Logs and local test output
 logs/
 examples_old/

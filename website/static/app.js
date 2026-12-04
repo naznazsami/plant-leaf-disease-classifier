@@ -2,6 +2,10 @@ import { LANGS, UI, CROPS, CLASS_MAP, CONDITIONS } from "./i18n.js";
 
 const $ = (id) => document.getElementById(id);
 const MAX_BYTES = 12 * 1024 * 1024;
+// Static version (docs/, no server): the model runs in the browser with ONNX Runtime Web.
+const STATIC = Boolean(window.GELA_STATIC);
+const exampleUrl = (name) => `${STATIC ? "" : "/"}examples/${encodeURIComponent(name)}`;
+let web = null;   // web-inference.js, loaded on first use
 
 let lang = pickLanguage();
 let info = null;       // from /api/info
@@ -82,9 +86,10 @@ document.querySelectorAll(".facts dt:not(#factAcc)").forEach((dt) => { dt.datase
 
 async function loadInfo() {
   try {
-    const r = await fetch("/api/info");
+    const r = await fetch(STATIC ? "info.json" : "/api/info");
     info = await r.json();
   } catch { return; }
+  $("privacy").hidden = !STATIC;
   renderFacts();
   const row = $("samplesRow");
   row.replaceChildren(...info.examples.map((name) => {
@@ -93,7 +98,7 @@ async function loadInfo() {
     b.className = "sample";
     b.setAttribute("aria-label", name.replace(/\.jpg$/i, "").replace(/_+/g, " "));
     const img = document.createElement("img");
-    img.src = `/examples/${encodeURIComponent(name)}`;
+    img.src = exampleUrl(name);
     img.alt = "";
     img.loading = "lazy";
     b.append(img);
@@ -126,7 +131,7 @@ function takeFile(file, input) {
 
 async function useExample(name) {
   try {
-    const blob = await (await fetch(`/examples/${encodeURIComponent(name)}`)).blob();
+    const blob = await (await fetch(exampleUrl(name))).blob();
     check(blob);
   } catch { showError("errNetwork"); }
 }
@@ -150,6 +155,8 @@ async function check(file) {
   $("photo").src = preview;
   result.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 
+  if (STATIC) return checkInBrowser(file, preview);
+
   const form = new FormData();
   form.append("image", file, file.name || "photo.jpg");
   let res;
@@ -162,13 +169,32 @@ async function check(file) {
     const detail = (await res.json().catch(() => ({}))).detail;
     return failed({ too_large: "errTooLarge", not_an_image: "errNotImage", too_small: "errTooSmall" }[detail] ?? "errGeneric");
   }
-  last = await res.json();
+  showResult(await res.json(), preview);
+}
+
+function showResult(r, preview) {
+  last = r;
   URL.revokeObjectURL(preview);
   renderResult(last);
-  result.classList.remove("is-loading");
+  $("result").classList.remove("is-loading");
   $("loading").hidden = true;
   $("slider").value = 50;
   updateSlider();
+}
+
+async function checkInBrowser(file, preview) {
+  const label = $("loading").querySelector("[data-i18n]");
+  try {
+    web ??= await import("./web-inference.js");
+    label.textContent = t(web.isReady() ? "checking" : "loadingModel");
+    const r = await web.predictInBrowser(file, info);
+    label.textContent = t("checking");
+    showResult(r, preview);
+  } catch (e) {
+    label.textContent = t("checking");
+    const key = { not_an_image: "errNotImage", too_small: "errTooSmall", network: "errModel" }[e.code] ?? "errModel";
+    failed(key);
+  }
 }
 
 function failed(key) {

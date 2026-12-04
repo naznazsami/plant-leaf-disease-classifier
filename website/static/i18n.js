@@ -9,6 +9,9 @@ export const LANGS = {
 
 export const UI = {
   en: {
+    privacy: "Your photo is checked on your device and is not uploaded.",
+    loadingModel: "Loading the model (first time only, about 16 MB)…",
+    errModel: "The model could not be loaded. Check your internet connection, then try again.",
     madeBy: "Made by Naznaz Sami and Asia Ihsan.",
     tickNote: "The line marks the {t}% confidence needed for a clear answer.",
     tagline: "Plant leaf checker",
@@ -57,6 +60,9 @@ export const UI = {
     language: "Language",
   },
   ku: {
+    privacy: "وێنەکەت لەسەر ئامێرەکەی خۆت دەپشکنرێت و بار ناکرێت.",
+    loadingModel: "مۆدێلەکە باردەکرێت (تەنها جاری یەکەم، نزیکەی ١٦ مێگابایت)…",
+    errModel: "مۆدێلەکە بار نەکرا. پەیوەندی ئینتەرنێتەکەت بپشکنە، پاشان دووبارە هەوڵ بدەرەوە.",
     madeBy: "دروستکراوە لەلایەن نازناز سامی و ئاسیا ئیحسان.",
     tickNote: "هێڵەکە ئەو {t}% ی دڵنیاییە پیشان دەدات کە بۆ وەڵامێکی ڕوون پێویستە.",
     tagline: "پشکنەری گەڵای ڕووەک",
@@ -105,6 +111,9 @@ export const UI = {
     language: "زمان",
   },
   ar: {
+    privacy: "تُفحص صورتك على جهازك ولا يتم رفعها.",
+    loadingModel: "جارٍ تحميل النموذج (في المرة الأولى فقط، نحو ١٦ ميغابايت)…",
+    errModel: "تعذّر تحميل النموذج. تحقّق من اتصالك بالإنترنت، ثم حاول مجدداً.",
     madeBy: "من إعداد نازناز سامي وآسيا إحسان.",
     tickNote: "يشير الخط إلى نسبة الثقة {t}% المطلوبة لإجابة واضحة.",
     tagline: "فاحص أوراق النبات",

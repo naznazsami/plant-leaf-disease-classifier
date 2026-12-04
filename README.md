@@ -7,7 +7,8 @@ where the model looked, and when it is not sure.
 
 **By Naznaz Sami and Asia Ihsan.** Everything was trained on a laptop CPU (Intel i7-1255U, 7.7 GB RAM, no GPU).
 
-<!-- SPACE_LINK -->
+**Try it: [huggingface.co/spaces/naznazsami/gela](https://huggingface.co/spaces/naznazsami/gela)**. The model runs in your
+browser, so your photo is never uploaded. The first visit downloads the 16 MB model; after that it is cached.
 
 ![Gela website](reports/figures/website.png)
 
@@ -153,6 +154,16 @@ stronger background and lighting augmentation, and crop the leaf before classify
 * what the condition is and what to do, for all 21 conditions, and the other possibilities;
 * **English, Kurdish (Sorani) and Arabic**, right-to-left for Kurdish and Arabic, phone-friendly.
 
+It runs in two ways, from the same page code:
+
+* **Online, in the browser (static site):** `build_static_site.py` exports the model to ONNX and builds `docs/`.
+  ONNX Runtime Web runs the model on the visitor's device, so the site needs no server and is hosted free as a
+  static Hugging Face Space. For EfficientNet-B0 (global average pooling followed by one linear layer) the
+  Grad-CAM weights of a class are exactly its classifier weights divided by 49, so the exported model returns the
+  class activation maps directly and the browser draws the same heatmap as the Python server. The browser version
+  gives the same answers as the server (for example Potato late blight 96% on the demo photo).
+* **Locally with a Python server:** `website/server.py` (FastAPI) runs the model with PyTorch.
+
 `app.py` is a simpler Gradio demo of the same model.
 
 ## How to run everything
@@ -187,9 +198,16 @@ is a one-minute smoke test. On a laptop with little free RAM, use `--workers 0` 
 **Reproducibility.** `requirements.txt` pins the exact versions; data selection uses seed 42 and training seed 0.
 Retraining on CPU should match to within a few tenths of a percent.
 
-**Put the website online** (Hugging Face Spaces, free): log in once with your own access token
-(`.\.venv\Scripts\hf.exe auth login`), then run `.\.venv\Scripts\python.exe deploy\push_space.py --space USERNAME/gela`.
-The `Dockerfile` builds the same website for any Docker host.
+**Put the website online** (free static Hugging Face Space):
+
+```powershell
+.\.venv\Scripts\python.exe build_static_site.py                 # export to ONNX and build docs/
+.\.venv\Scripts\python.exe -m http.server 8000 --directory docs  # optional: test at http://127.0.0.1:8000
+.\.venv\Scripts\hf.exe auth login                                # once, with your own "write" token
+.\.venv\Scripts\python.exe deploy\push_space.py                  # publish to huggingface.co/spaces/USERNAME/gela
+```
+
+The `Dockerfile` builds the Python-server version for any Docker host.
 
 ## Project layout
 
@@ -205,7 +223,8 @@ gradcam_examples.py    Grad-CAM heatmaps for one test photo per class
 baseline_cnn.py        small CNN trained from scratch (baseline)
 field_test.py          test on real field photos (PlantDoc)
 make_plots.py          figures for this README
-website/               Gela website (FastAPI server + HTML/CSS/JS, 3 languages)
+website/               Gela website (HTML/CSS/JS in 3 languages; FastAPI server; in-browser inference)
+build_static_site.py   ONNX export + static site in docs/ (the online version)
 app.py                 simple Gradio demo
 notebooks/             1. data, 2. training, 3. results
 models/                best.pt (final model), labels.json, baseline_cnn.pt
@@ -222,5 +241,6 @@ deploy/, Dockerfile    online hosting
 * **PlantDoc** (field test): Singh, D., Jain, N., Jain, P., Kayal, P., Kumawat, S., & Batra, N. (2020). *PlantDoc: A
   Dataset for Visual Plant Disease Detection.* CoDS-COMAD 2020. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Photos are not included; `field_test.py` downloads them.
+* **ONNX Runtime Web** (MIT) runs the model in the browser.
 * **EfficientNet-B0** weights from [timm](https://github.com/huggingface/pytorch-image-models) (Apache 2.0).
 * The disease descriptions on the website are general guidance written for this project, not expert advice.
