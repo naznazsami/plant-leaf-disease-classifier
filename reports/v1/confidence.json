@@ -1,0 +1,64 @@
+{
+  "threshold": 0.581,
+  "rule": "confidence reached by 97% of correct validation answers",
+  "val": {
+    "threshold": 0.581,
+    "answered_confidently": 0.9628,
+    "accuracy_when_confident": 0.9953,
+    "mistakes_flagged": 0.6154,
+    "correct_flagged": 0.0303
+  },
+  "test": {
+    "threshold": 0.581,
+    "answered_confidently": 0.9679,
+    "accuracy_when_confident": 0.9959,
+    "mistakes_flagged": 0.6667,
+    "correct_flagged": 0.0244
+  },
+  "test_other_thresholds": [
+    {
+      "threshold": 0.3,
+      "answered_confidently": 0.9964,
+      "accuracy_when_confident": 0.9888,
+      "mistakes_flagged": 0.0741,
+      "correct_flagged": 0.0027
+    },
+    {
+      "threshold": 0.4,
+      "answered_confidently": 0.9902,
+      "accuracy_when_confident": 0.9923,
+      "mistakes_flagged": 0.3704,
+      "correct_flagged": 0.0054
+    },
+    {
+      "threshold": 0.5,
+      "answered_confidently": 0.9773,
+      "accuracy_when_confident": 0.995,
+      "mistakes_flagged": 0.5926,
+      "correct_flagged": 0.0158
+    },
+    {
+      "threshold": 0.6,
+      "answered_confidently": 0.9635,
+      "accuracy_when_confident": 0.9958,
+      "mistakes_flagged": 0.6667,
+      "correct_flagged": 0.0289
+    },
+    {
+      "threshold": 0.7,
+      "answered_confidently": 0.9296,
+      "accuracy_when_confident": 0.9981,
+      "mistakes_flagged": 0.8519,
+      "correct_flagged": 0.0609
+    },
+    {
+      "threshold": 0.8,
+      "answered_confidently": 0.836,
+      "accuracy_when_confident": 0.9989,
+      "mistakes_flagged": 0.9259,
+      "correct_flagged": 0.1547
+    }
+  ],
+  "median_confidence_correct_test": 0.8988,
+  "median_confidence_wrong_test": 0.4955
+}

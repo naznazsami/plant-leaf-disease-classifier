@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Caches (pip, Hugging Face, torch)
+.cache/
+
+# Data: photos are re-downloaded by prepare_data.py / field_test.py.
+# The photo lists (manifests) ARE committed so the exact splits can be reproduced.
+data/*
+!data/manifests/
+!data/manifests_v1/
+
+# Models: best.pt (final), labels.json and baseline_cnn.pt are committed; the rest is temporary
+models/last.pt
+models/stage1.pt
+models/best_v1.pt
+models/baseline_last.pt
+models/baseline_smoke*.pt
+models/smoke/
+
+# Logs and local test output
+logs/
+examples_old/
+.gradio/

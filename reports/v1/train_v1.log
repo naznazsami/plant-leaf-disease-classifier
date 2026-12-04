@@ -1,0 +1,94 @@
+23:20:48 args: {'stage': 'all', 'epochs': 6, 'batch_size': 32, 'lr': 0.0005, 'limit': None, 'workers': 2, 'threads': 8, 'resume': False, 'out': WindowsPath('D:/Plant Leaf Disease Image Classifier/models')}  torch threads: 8
+23:20:48 === Stage 1: frozen backbone, linear head on cached features ===
+23:22:36   features[train]: 3200/9938 (30 img/s)
+23:23:59   features[train]: 6400/9938 (34 img/s)
+23:25:22   features[train]: 9600/9938 (35 img/s)
+23:26:31 features: train (9938, 1280), val (1103, 1280)
+23:26:33   head epoch  5/40  val_acc 0.9311  (best 0.9311)
+23:26:35   head epoch 10/40  val_acc 0.9492  (best 0.9492)
+23:26:37   head epoch 15/40  val_acc 0.9556  (best 0.9556)
+23:26:39   head epoch 20/40  val_acc 0.9583  (best 0.9583)
+23:26:41   head epoch 25/40  val_acc 0.9610  (best 0.9610)
+23:26:43   head epoch 30/40  val_acc 0.9628  (best 0.9628)
+23:26:45   head epoch 35/40  val_acc 0.9619  (best 0.9637)
+23:26:46   head epoch 40/40  val_acc 0.9628  (best 0.9637)
+23:26:47 Stage 1 done: val_acc 0.9637 -> D:\Plant Leaf Disease Image Classifier\models\best.pt
+23:26:47 === Stage 2: fine-tune blocks 5+ and head, 6 epochs ===
+23:26:47 start: best val_acc so far 0.9637; 9938 train images
+23:28:18   ep 1 step 50/311  loss 2.0336  acc 0.6281  18 img/s  eta 7.8 min
+23:29:24   ep 1 step 100/311  loss 1.6224  acc 0.7541  20 img/s  eta 5.5 min
+23:30:29   ep 1 step 150/311  loss 1.4031  acc 0.8144  22 img/s  eta 4.0 min
+23:31:35   ep 1 step 200/311  loss 1.2859  acc 0.8492  22 img/s  eta 2.7 min
+23:32:40   ep 1 step 250/311  loss 1.2137  acc 0.8681  23 img/s  eta 1.4 min
+23:33:45   ep 1 step 300/311  loss 1.1602  acc 0.8828  23 img/s  eta 0.2 min
+23:33:58   ep 1 step 311/311  loss 1.1507  acc 0.8854  23 img/s  eta 0.0 min
+23:34:53 epoch 1 done in 8.1 min: val_acc 0.9583
+23:36:00   ep 2 step 50/311  loss 0.8514  acc 0.9725  24 img/s  eta 5.9 min
+23:37:07   ep 2 step 100/311  loss 0.8523  acc 0.9703  24 img/s  eta 4.7 min
+23:38:14   ep 2 step 150/311  loss 0.8440  acc 0.9735  24 img/s  eta 3.6 min
+23:39:20   ep 2 step 200/311  loss 0.8406  acc 0.9733  24 img/s  eta 2.5 min
+23:40:26   ep 2 step 250/311  loss 0.8352  acc 0.9750  24 img/s  eta 1.3 min
+23:41:33   ep 2 step 300/311  loss 0.8311  acc 0.9764  24 img/s  eta 0.2 min
+23:41:48   ep 2 step 311/311  loss 0.8298  acc 0.9767  24 img/s  eta 0.0 min
+23:43:00 args: {'stage': '2', 'epochs': 6, 'batch_size': 32, 'lr': 0.0005, 'limit': None, 'workers': 2, 'threads': 8, 'resume': True, 'out': WindowsPath('D:/Plant Leaf Disease Image Classifier/models')}  torch threads: 8
+23:43:00 === Stage 2: fine-tune blocks 5+ and head, 6 epochs ===
+23:43:00 resumed from epoch 1 (best val_acc 0.9637)
+23:43:00 start: best val_acc so far 0.9637; 9938 train images
+23:44:30   ep 2 step 50/311  loss 0.8543  acc 0.9712  18 img/s  eta 7.8 min
+23:45:35   ep 2 step 100/311  loss 0.8435  acc 0.9756  21 img/s  eta 5.4 min
+23:46:41   ep 2 step 150/311  loss 0.8417  acc 0.9746  22 img/s  eta 3.9 min
+23:47:46   ep 2 step 200/311  loss 0.8387  acc 0.9752  22 img/s  eta 2.6 min
+23:48:50   ep 2 step 250/311  loss 0.8342  acc 0.9758  23 img/s  eta 1.4 min
+23:49:54   ep 2 step 300/311  loss 0.8327  acc 0.9753  23 img/s  eta 0.2 min
+23:50:08   ep 2 step 311/311  loss 0.8317  acc 0.9754  23 img/s  eta 0.0 min
+23:50:41 epoch 2 done in 7.7 min: val_acc 0.9737  (new best, saved)
+23:51:46   ep 3 step 50/311  loss 0.7797  acc 0.9850  24 img/s  eta 5.7 min
+23:52:50   ep 3 step 100/311  loss 0.7846  acc 0.9856  25 img/s  eta 4.6 min
+23:53:55   ep 3 step 150/311  loss 0.7793  acc 0.9879  25 img/s  eta 3.5 min
+23:55:00   ep 3 step 200/311  loss 0.7823  acc 0.9869  25 img/s  eta 2.4 min
+23:56:04   ep 3 step 250/311  loss 0.7793  acc 0.9875  25 img/s  eta 1.3 min
+23:57:10   ep 3 step 300/311  loss 0.7778  acc 0.9881  25 img/s  eta 0.2 min
+23:57:25   ep 3 step 311/311  loss 0.7773  acc 0.9882  25 img/s  eta 0.0 min
+23:57:56 epoch 3 done in 7.3 min: val_acc 0.9755  (new best, saved)
+23:59:03   ep 4 step 50/311  loss 0.7505  acc 0.9944  24 img/s  eta 5.8 min
+00:00:06   ep 4 step 100/311  loss 0.7499  acc 0.9944  25 img/s  eta 4.6 min
+00:01:12   ep 4 step 150/311  loss 0.7482  acc 0.9952  25 img/s  eta 3.5 min
+00:02:23   ep 4 step 200/311  loss 0.7483  acc 0.9941  24 img/s  eta 2.5 min
+00:03:28   ep 4 step 250/311  loss 0.7469  acc 0.9945  24 img/s  eta 1.3 min
+00:04:33   ep 4 step 300/311  loss 0.7461  acc 0.9943  24 img/s  eta 0.2 min
+00:04:47   ep 4 step 311/311  loss 0.7460  acc 0.9944  24 img/s  eta 0.0 min
+00:05:19 epoch 4 done in 7.4 min: val_acc 0.9864  (new best, saved)
+00:06:25   ep 5 step 50/311  loss 0.7353  acc 0.9950  24 img/s  eta 5.8 min
+00:07:30   ep 5 step 100/311  loss 0.7336  acc 0.9953  24 img/s  eta 4.6 min
+00:08:34   ep 5 step 150/311  loss 0.7335  acc 0.9952  25 img/s  eta 3.5 min
+00:09:39   ep 5 step 200/311  loss 0.7336  acc 0.9950  25 img/s  eta 2.4 min
+00:10:44   ep 5 step 250/311  loss 0.7343  acc 0.9946  25 img/s  eta 1.3 min
+00:11:54   ep 5 step 300/311  loss 0.7338  acc 0.9947  24 img/s  eta 0.2 min
+00:12:08   ep 5 step 311/311  loss 0.7336  acc 0.9949  24 img/s  eta 0.0 min
+00:12:40 epoch 5 done in 7.3 min: val_acc 0.9882  (new best, saved)
+00:13:47   ep 6 step 50/311  loss 0.7245  acc 0.9981  24 img/s  eta 5.8 min
+00:14:51   ep 6 step 100/311  loss 0.7248  acc 0.9981  24 img/s  eta 4.6 min
+00:15:56   ep 6 step 150/311  loss 0.7244  acc 0.9977  24 img/s  eta 3.5 min
+00:17:00   ep 6 step 200/311  loss 0.7240  acc 0.9975  25 img/s  eta 2.4 min
+00:18:03   ep 6 step 250/311  loss 0.7245  acc 0.9968  25 img/s  eta 1.3 min
+00:19:06   ep 6 step 300/311  loss 0.7241  acc 0.9971  25 img/s  eta 0.2 min
+00:19:19   ep 6 step 311/311  loss 0.7242  acc 0.9971  25 img/s  eta 0.0 min
+00:19:50 epoch 6 done in 7.2 min: val_acc 0.9864
+00:19:50 Stage 2 done: best val_acc 0.9882 -> D:\Plant Leaf Disease Image Classifier\models\best.pt
+14:04:04 args: {'stage': 'all', 'epochs': 1, 'batch_size': 32, 'lr': 0.0005, 'limit': 200, 'workers': 2, 'threads': 8, 'resume': False, 'out': WindowsPath('models/smoke')}  torch threads: 8
+14:04:04 === Stage 1: frozen backbone, linear head on cached features ===
+14:04:40 features: train (200, 1280), val (200, 1280)
+14:04:40   head epoch  5/40  val_acc 0.2800  (best 0.2800)
+14:04:40   head epoch 10/40  val_acc 0.4300  (best 0.4300)
+14:04:40   head epoch 15/40  val_acc 0.4950  (best 0.4950)
+14:04:40   head epoch 20/40  val_acc 0.5550  (best 0.5550)
+14:04:40   head epoch 25/40  val_acc 0.6000  (best 0.6000)
+14:04:40   head epoch 30/40  val_acc 0.6000  (best 0.6000)
+14:04:40   head epoch 35/40  val_acc 0.6000  (best 0.6000)
+14:04:40   head epoch 40/40  val_acc 0.6000  (best 0.6000)
+14:04:40 Stage 1 done: val_acc 0.6000 -> models\smoke\best.pt
+14:04:40 === Stage 2: fine-tune blocks 5+ and head, 1 epochs ===
+14:04:40 start: best val_acc so far 0.6000; 200 train images
+14:04:58   ep 1 step 7/7  loss 2.7751  acc 0.4400  11 img/s  eta 0.0 min
+14:05:03 epoch 1 done in 0.4 min: val_acc 0.5750
+14:05:03 Stage 2 done: best val_acc 0.6000 -> models\smoke\best.pt
