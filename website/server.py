@@ -3,6 +3,7 @@
 A small FastAPI server: it serves the page in website/static/ and one JSON API that runs the model.
 
     python website/server.py            -> open http://127.0.0.1:7860
+    python website/server.py --open     -> also opens it in your browser
     PORT=8000 python website/server.py  -> another port
     HOST=0.0.0.0 python website/server.py   (for hosting, e.g. Hugging Face Spaces)
 
@@ -122,5 +123,10 @@ def _free_port(host: str, start: int) -> int:
 if __name__ == "__main__":
     host = os.environ.get("HOST", "127.0.0.1")
     port = _free_port(host, int(os.environ.get("PORT", 7860)))
-    print(f"\n  Gela is running: open http://{'127.0.0.1' if host == '0.0.0.0' else host}:{port}\n")
+    url = f"http://{'127.0.0.1' if host == '0.0.0.0' else host}:{port}"
+    print(f"\n  Gela is running: open {url}\n  Stop it with Ctrl+C.\n")
+    if "--open" in sys.argv:                      # start_website.bat opens the browser for you
+        import threading
+        import webbrowser
+        threading.Timer(2.0, webbrowser.open, args=[url]).start()
     uvicorn.run(app, host=host, port=port, log_level="warning")

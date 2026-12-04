@@ -27,4 +27,3 @@ docs/
 # Logs and local test output
 logs/
 examples_old/
-.gradio/

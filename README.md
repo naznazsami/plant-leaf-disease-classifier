@@ -162,13 +162,20 @@ It runs in two ways, from the same page code:
   Grad-CAM weights of a class are exactly its classifier weights divided by 49, so the exported model returns the
   class activation maps directly and the browser draws the same heatmap as the Python server. The browser version
   gives the same answers as the server (for example Potato late blight 96% on the demo photo).
-* **Locally with a Python server:** `website/server.py` (FastAPI) runs the model with PyTorch.
+* **Locally with a Python server:** `website/server.py` (FastAPI) runs the model with PyTorch. Double-click
+  `start_website.bat` to start it and open it in the browser.
 
-`app.py` is a simpler Gradio demo of the same model.
 
 ## How to run everything
 
-Windows, Python 3.12, CPU only:
+**Quick demo** (on the computer where the project is set up):
+
+1. Double-click **`start_website.bat`**. The website opens in the browser after a few seconds (it works offline).
+2. Click a sample leaf or **Choose a photo**, then drag across the photo to show the heatmap.
+3. Or open the online version: [huggingface.co/spaces/naznazsami/gela](https://huggingface.co/spaces/naznazsami/gela).
+4. To show the measured accuracy live: `.\.venv\Scripts\python.exe evaluate.py --workers 0` (about 2 minutes).
+
+**Full setup** on a new computer (Windows, Python 3.12, CPU only):
 
 ```powershell
 py -3.12 -m venv .venv
@@ -207,8 +214,6 @@ Retraining on CPU should match to within a few tenths of a percent.
 .\.venv\Scripts\python.exe deploy\push_space.py                  # publish to huggingface.co/spaces/USERNAME/gela
 ```
 
-The `Dockerfile` builds the Python-server version for any Docker host.
-
 ## Project layout
 
 ```
@@ -225,12 +230,12 @@ field_test.py          test on real field photos (PlantDoc)
 make_plots.py          figures for this README
 website/               Gela website (HTML/CSS/JS in 3 languages; FastAPI server; in-browser inference)
 build_static_site.py   ONNX export + static site in docs/ (the online version)
-app.py                 simple Gradio demo
+start_website.bat      double-click: start the website on this computer
 notebooks/             1. data, 2. training, 3. results
 models/                best.pt (final model), labels.json, baseline_cnn.pt
 reports/               metrics, figures, Grad-CAM examples, v1 results
 data/manifests/        exact photo lists for each split
-deploy/, Dockerfile    online hosting
+deploy/                publish the static site to Hugging Face
 ```
 
 ## Credits and licences
