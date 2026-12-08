@@ -215,18 +215,23 @@ function renderResult(r) {
   const status = $("status");
   status.className = `status status--${kind}`;
   status.textContent = t({ ok: "statusHealthy", bad: "statusDisease", warn: "statusUnsure" }[kind]);
-  $("verdict").className = `verdict is-${kind}`;
+  $("verdict").className = `verdict card is-${kind}`;
 
-  $("crop").textContent = kind === "warn" ? `${t("bestGuess")}: ${n.crop}` : n.crop;
+  // not sure: swap the answer for the retake card, and keep the guess small
+  const unsure = kind === "warn";
+  $("verdict").hidden = unsure;
+  $("unsure").hidden = !unsure;
+  $("info").hidden = unsure;
+  $("again").hidden = unsure;   // the retake card already offers that
+  $("guess").textContent = `${t("bestGuess")}: ${n.crop}${lang === "en" ? "," : "،"} ${n.cond} (${pct(r.probability)})`;
+
+  $("crop").textContent = n.crop;
   $("cond").textContent = n.cond;
   $("pct").textContent = pct(r.probability);
   $("fill").style.width = `${(r.probability * 100).toFixed(1)}%`;
-  $("tick").style.insetInlineStart = `${(r.threshold * 100).toFixed(1)}%`;
-  $("tick").title = pct(r.threshold);
-  $("tickNote").textContent = t("tickNote", { t: num(Math.round(r.threshold * 100)) });
+  $("meter").setAttribute("role", "img");
+  $("meter").setAttribute("aria-label", `${t("confidence")}: ${pct(r.probability)}`);
 
-  $("unsure").hidden = r.confident;
-  $("unsureBody").textContent = t("unsureBody", { t: num(Math.round(r.threshold * 100)) });
   $("about").textContent = n.about;
   $("advice").textContent = n.advice;
 
@@ -273,6 +278,8 @@ frame.addEventListener("pointerdown", (e) => {
   frame.addEventListener("pointerup", () => frame.removeEventListener("pointermove", move), { once: true });
 });
 frame.style.touchAction = "pan-y";
+
+$("retake").addEventListener("click", () => $("file").click());
 
 $("again").addEventListener("click", () => {
   $("result").hidden = true;
